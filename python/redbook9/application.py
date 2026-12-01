@@ -208,7 +208,7 @@ class Application:
         while not glfw.window_should_close(self.window):
             # imgui_impl is None only before run() calls init_imgui;
             # main_loop always runs after that, so it is set here.
-            self.imgui_impl.process_inputs()  # ty: ignore[unresolved-attribute]
+            self.imgui_impl.process_inputs()  # ty: ignore[missing-union-attribute]
             imgui.new_frame()
             window.draw_menubar(
                 self.window, self.win_state, controls=self._controls_hook()
@@ -226,7 +226,7 @@ class Application:
             # program.
             imgui.render()
             # Same as process_inputs above: set before main_loop runs.
-            self.imgui_impl.render(imgui.get_draw_data())  # ty: ignore[unresolved-attribute]
+            self.imgui_impl.render(imgui.get_draw_data())  # ty: ignore[missing-union-attribute]
             glfw.swap_buffers(self.window)
             glfw.poll_events()
 

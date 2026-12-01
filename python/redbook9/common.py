@@ -365,7 +365,7 @@ def load_texture_2d(filename: str, *, generate_mipmaps: bool = True) -> int:
     # Pillow re-exports the Transpose enum members at module level at
     # runtime (verified: Pillow 11.3.0), but its stubs only declare
     # Image.Transpose.FLIP_TOP_BOTTOM.
-    img = img.transpose(Image.FLIP_TOP_BOTTOM)  # ty: ignore[unresolved-attribute]
+    img = img.transpose(Image.FLIP_TOP_BOTTOM)  # ty: ignore[missing-attribute]
     data: bytes = img.tobytes()
 
     tex: int = GL.glGenTextures(1)
