@@ -24,7 +24,6 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
                    python3-pytest \
                    python3-virtualenv \
                    ruff \
-                   uv \
                    tmux \
                    which \
                    libglvnd-gles \
@@ -62,8 +61,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     export VIRTUAL_ENV_DISABLE_PROMPT=1 && \
     source /venv/bin/activate && \
     dnf install -y libatomic && \
-    uv pip install setuptools ty && \
-    uv pip install --python "$(which python)" -r /requirements.txt && \
+    pip install --force-reinstall setuptools ty && \
+    pip install --force-reinstall -r /requirements.txt && \
     rm /requirements.txt
 
 # Bake the C examples from the source so a built image is validated at build
@@ -89,7 +88,9 @@ RUN cmake -S /openglredbook9 -B /opt/rb9-build -G Ninja \
     export VIRTUAL_ENV_DISABLE_PROMPT=1 && \
     source /venv/bin/activate && \
     cd /openglredbook9/python && \
-    uv pip install --no-deps --no-index --no-build-isolation -e . \
-        --python "$(which python)"
+    pip install --no-deps --no-index --no-build-isolation -e .
+
+# pip's check for a newer pip needs the network; the entry scripts run offline.
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 
 ENTRYPOINT ["/entrypoint.sh"]

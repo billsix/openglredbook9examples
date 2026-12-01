@@ -18,5 +18,4 @@ cmake --build /opt/rb9-build
 
 # Editable-install the shared `redbook9` package (deps pre-installed in image).
 ( cd /openglredbook9/python && \
-  uv pip install --no-deps --no-index --no-build-isolation -e . \
-      --python "$(which python)" )
+  pip install --quiet --no-deps --no-index --no-build-isolation -e . )

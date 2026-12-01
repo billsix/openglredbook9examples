@@ -118,8 +118,7 @@ type-check: ## Type-check the Python port: ty + annotate-every-binding checker
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
 		-c 'source /venv/bin/activate && cd $(PKG_DIR) && \
-		    uv pip install --no-deps --no-index --no-build-isolation -e . \
-		        --python "$$(which python)" >/dev/null; \
+		    pip install --quiet --no-deps --no-index --no-build-isolation -e . >/dev/null; \
 		    s=0; \
 		    ty check redbook9 || s=1; \
 		    ty check *.py || s=1; \
