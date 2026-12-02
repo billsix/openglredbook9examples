@@ -1,6 +1,7 @@
 # Add an ASan + UBSan(trap) build gate
 
 **Status:** proposed — needs go-ahead
+
 **Created:** 2026-06-16
 
 ## Goal

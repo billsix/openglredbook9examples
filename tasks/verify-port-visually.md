@@ -1,13 +1,18 @@
 # Display-check the Red Book 9e Python-port parity fixes
 
 **Status:** blocked
+
 **Priority:** 4
+
 **Difficulty:** 2
+
 **Created:** 2026-10-14 (the display pass the maintainer has to run); moved into
 this repo from github.com/billsix/modelviewprojection on 2026-10-18 when the
 Python port was extracted here.
+
 **Blocked on:** a real display — the maintainer running each demo and the C++
 original side by side.
+
 **Recheck:** `make run DEMO=10-viewport-array` on a display: four ninjas in
 four quadrants = the pass has started; this task closes when every row below is
 confirmed (or a regression is filed).
