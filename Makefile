@@ -133,6 +133,7 @@ format: ## Format the Python port (ruff check --fix + ruff format) in the contai
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
 		-c 'cd $(REPO_MOUNT) && bash entrypoint/format.sh'
+	$(MAKE) format-markdown
 
 .PHONY: build-c
 build-c: ## Build the C examples in the container (into /opt/rb9-build/bin)
@@ -174,3 +175,9 @@ image-import: ## Import a tarball as the OCI image: make image-import FILE=foo.t
 .PHONY: help
 help:
 	@grep --extended-regexp '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+
+.PHONY: format-markdown
+format-markdown: image ## Rewrap the repo's Markdown to 88 columns (mdformat in the image; .mdformat.toml)
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm --entrypoint /bin/bash \
+		-v $(CURDIR):/markdown:z -w /markdown $(CONTAINER_NAME) \
+		entrypoint/format-markdown.sh
