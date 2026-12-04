@@ -2,9 +2,9 @@ FROM registry.fedoraproject.org/fedora:44
 
 COPY entrypoint/*.sh /usr/local/bin/
 COPY entrypoint/entrypoint.sh /
-COPY python/requirements.txt /requirements.txt
 
-RUN  --mount=type=cache,target=/var/cache/libdnf5 \
+RUN --mount=type=bind,source=python/requirements.txt,target=/requirements.txt \
+    --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
      echo "keepcache=True" >> /etc/dnf/dnf.conf && \
      dnf upgrade -y && \
@@ -62,8 +62,7 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
     source /venv/bin/activate && \
     dnf install -y libatomic && \
     pip install --force-reinstall setuptools ty && \
-    pip install --force-reinstall -r /requirements.txt && \
-    rm /requirements.txt
+    pip install --force-reinstall -r /requirements.txt
 
 # Bake the C examples from the source so a built image is validated at build
 # time and a pulled image is runnable standalone. `make shell` bind-mounts the
