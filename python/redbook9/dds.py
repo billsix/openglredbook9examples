@@ -164,12 +164,11 @@ def load(path: str) -> DDS:
         pf_amask,
     ) = struct.unpack_from("<IIIIIIII", data, offset=pf_off)
 
-    caps_off: int = pf_off + 32
+    # The caps follow the 32-byte pixel format.
     (caps1, caps2, _caps3, _caps4) = struct.unpack_from(
-        "<IIII", data, offset=caps_off
+        "<IIII", data, offset=pf_off + 32
     )
 
-    is_cubemap: bool = bool(caps2 & DDSCAPS2_CUBEMAP)
     is_volume: bool = bool(caps2 & DDSCAPS2_VOLUME)
     mips: int = max(1, mip_count) if (flags & DDSD_MIPMAPCOUNT) else 1
 
@@ -330,7 +329,7 @@ def load(path: str) -> DDS:
             f"DDS pixel format flags 0x{pf_flags:08X} not supported in {path!r}"
         )
 
-    num_faces: int = 6 if is_cubemap else 1
+    num_faces: int = 6 if caps2 & DDSCAPS2_CUBEMAP else 1
     faces: list[list[bytes]] = []
     for _f in range(num_faces):
         levels: list[bytes] = []

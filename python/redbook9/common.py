@@ -175,8 +175,7 @@ def _ensure_binding_qualifier_version(source: str) -> str:
     )
     if not m:
         return source
-    ver: int = int(m.group(1))
-    if 100 <= ver < 420:
+    if 100 <= int(m.group(1)) < 420:
         return re.sub(
             r"^(\s*#version\s+)\d+(\s+core)",
             r"\g<1>420\g<2>",
