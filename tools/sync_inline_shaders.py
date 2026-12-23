@@ -60,11 +60,10 @@ def sync_file(
     py_file: pathlib.Path, cpp: list[str], demo: str, check: bool
 ) -> int:
     src: str = py_file.read_text(encoding="utf-8")
-    tree: ast.Module = ast.parse(src)
     # (value expression, evaluated text): a composed source such as
     # ``HEADER + STRUCT + BODY`` is one shader, and the whole expression is
     # what gets replaced by the single verbatim literal.
-    values: list[tuple[ast.expr, str]] = py_shader_values(tree)
+    values: list[tuple[ast.expr, str]] = py_shader_values(ast.parse(src))
     if len(values) != len(cpp):
         print(  # noqa: T201 CLI output
             f"{demo:24s} COUNT differs "
