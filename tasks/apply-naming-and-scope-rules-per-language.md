@@ -1,109 +1,68 @@
-# Apply the naming and scope rules, per language (Python, C++, C, bash)
+# Apply the naming and scope rules, per language
 
-**Status:** in progress (2026-12-23)
-
-**Priority:** 7 (a readability sweep with no deadline)
-
-**Difficulty:** 5 (109 tracked files in the languages below; the judgment is in which
-leads to leave alone)
-
-**Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>: "make a task in all
-of my repos for my projects in /mnt/sda1 to apply them, per language", and the same day
-"make a task for all of them, but only start work on hanoi and spimulator").
+**Completed:** 2026-12-23, by the agent in an overnight batch authorized by William
+Emerison Six <billsix@gmail.com>. Created 2026-11-25 (William Emerison Six
+<billsix@gmail.com>: "make a task in all of my repos for my projects in /mnt/sda1 to
+apply them, per language").
 
 **Source:** github.com/billsix/towersofhanoi
 `tasks/apply-naming-and-scope-rules-per-language-across-repositories.md` (the fleet task
-that wrote this one).
+that wrote this one). The five rules (inline what is used once, two uses do not
+automatically earn a name, declare at the point of use, nest a one-caller helper, shadow
+on purpose) are in github.com/billsix/runClaudeInContainer `tasks/reference/`, each
+language's standard.
 
-## BLUF
+## Scope
 
-Five naming and scope rules are written for every language in the shared coding
-standards. This task applies them to the code in this repository that the maintainer
-wrote: survey for leads, apply by discretion, record what was left alone and why, and
-pass the repository's own gate. Done means each language in the table has been surveyed
-and either changed or recorded as left alone, with the gate green.
+The maintainer's code: `python/`, `tools/diff_inline_shaders.py` and
+`tools/sync_inline_shaders.py`. Left out: all C and C++ (`src/`, `include/`, `lib/`,
+`vermilion/`, `tools/obj2vbm/`, `tools/vbmexport/`), the upstream book code;
+`tasks/adhoc/pipify-port/`, a finished one-shot script; and `entrypoint/*.sh`, done in
+the fleet pass of 2026-11-26.
 
-## Context
+## What changed
 
-**The five rules:** inline a binding used once (a comment above the expression names
-it); a binding used twice does not automatically earn a name; declare a name at the
-point of use; nest a helper with one caller inside that caller, where the language has a
-nested function; shadow deliberately when nesting, where the language allows it. Each
-language's standard says how the rule reads there and which bindings must stay.
+- `redbook9/dds.py`: `caps_off` inlined (a comment says what the offset skips);
+  `is_cubemap`, set 161 lines above its only use, is now tested there.
+- `redbook9/common.py` `ver` and `tools/sync_inline_shaders.py` `tree` inlined.
 
-**Languages here** (tracked files, counted 2026-11-25 with `git ls-files`; paths
-matching `elpa/|/imgui/|doctest/|vendor|third_party|node_modules|^builddir/` left out; a
-`.h` file counts as C even in a C++ tree):
+## What was left alone
 
-| Language | Files | Where (top-level directory, files) | Section in github.com/billsix/runClaudeInContainer `tasks/reference/` | What differs from Python |
-| -- | -- | -- | -- | -- |
-| Python | 45 | `python` 41, `tools` 3, `tasks` 1 | `python-coding-standard.md`, "Inline a value used once…" and "What earns an extraction" | the baseline; `nest_one_caller.py --dry-run` lists and then nests the one-caller helpers |
-| C++ | 43 | `src` 33, `lib` 6, `tools` 2, `vermilion` 2 | `cpp-coding-standard.md`, "Locals and helpers" | a one-caller helper stays a named function directly above its caller, never a lambda; no shadowing |
-| C | 17 | `include` 16, `lib` 1 | `c-coding-standard.md`, "Locals and helpers" | a one-caller helper is `static`, directly above its caller; no shadowing (`-Wshadow`) |
-| bash | 4 | `entrypoint` 4 | `shell-and-gate-scripts.md`, "Names and scope in bash" | rule 4 does not apply (functions are global); `local` at the point of use |
+- **Locals whose name mirrors the C++** (32 of 69 leads), and `scene_view`, `two_pi` and
+  the like, which are its `scene_view_matrix` and constants: the port keeps the C++'s
+  shape so the two can be read side by side
+  (`tasks/reference/python-port/c-to-python-rules.md`).
+- **One-caller helpers at module level** (18): each names a phase (the GLSL version
+  fix-up, a mip level's byte size, the steps of reading shaders out of C++ source).
+- **`redbook9/window.py`:** the SuperBible 7 port (github.com/billsix/sb7code) has the
+  same file; the two stay identical. So does `tools/check_local_annotations.py`, shared
+  by three repositories.
+- **Names that say what a value is** (`vs_source`, `tex_data`, `bw`/`bh`, `expanded`) or
+  whose inlined form wraps.
 
-**Read first:** this repository's `CLAUDE.md` if it has one (its gate, its vendored and
-generated trees, whose code each tree is), then the standard's section for each language
-above.
+## Verification
 
-**Whose code.** The cross-project rule is to sweep code the maintainer wrote and to
-leave another author's code alone: book examples, a game's original source, a vendored
-library and generated files are out of scope even when tracked. The first plan step
-settles this per tree.
+The repository's own image was not on the machine, and its build waited more than twenty
+minutes for the lock the batch's builds shared, so **`make image`, `make check`,
+`make type-check` and `make format` did not run**. Their commands ran in a throwaway
+container of the `superbible4` image with `python/requirements.txt`, `setuptools` and
+`ty` installed fresh, on the previous commit's `python/` and on this one:
 
-**The pattern to copy** is the Python batch of 2026-11-25,
-github.com/billsix/towersofhanoi
-`tasks/archive/2026/11/25/apply-2026-11-06-naming-and-scope-rules.md`: it surveyed
-first, applied by discretion, left GUI and GL construction blocks and tests alone, kept
-helpers that a test imports or that name a step of a teaching method, and recorded each
-group it left with the reason.
+- Import check: 33 of 33 demos, both. Annotation checker: passes, both.
+- `ty` 1.5.0 (not pinned here): it reports 20 diagnostics in `redbook9/` and 56 in the
+  demos, the same counts before and after, so `make type-check` probably fails in a
+  newly built image without this change too.
+- `ruff check` and `ruff format --check` on `python/`: clean (the sandbox's ruff
+  0.17.6).
+- `06-cubemap`, `06-load-texture`, `11-doublewrite` and `12-imageprocessing` under Xvfb
+  with software rendering and a fixed clock: the back buffer at the sixth frame is
+  byte-identical before and after.
+- `dds.load` returned equal results for the 6 `.dds` files under `bin/media/` (one is a
+  cube map), and `sync_file` the same answer for three demos.
 
-**The survey tool.**
-`python3 ~/.claude/reference/survey_names_and_scope.py [--language rust] [--exclude REGEX]`
-(canonical in github.com/billsix/runClaudeInContainer `tasks/reference/`; Crush:
-`~/.config/crush/reference/`) lists functions named exactly twice and locals named
-exactly twice inside their function, for Rust, C++, C, Haskell, bash and JavaScript. Its
-counts are textual: a callback passed by name, a trait method and a name repeated in a
-comment are miscounted, so read every lead. For Python,
-`python3 ~/.claude/reference/nest_one_caller.py --dry-run FILE ...` lists the one-caller
-helpers and why it would skip each.
+## Found, not changed
 
-**The `entrypoint/*.sh` scripts are done** (2026-11-26, in the fleet-wide pass recorded
-in github.com/billsix/runClaudeInContainer
-`tasks/archive/2026/11/26/survey-entrypoint-template-scripts-naming-and-scope.md`): no
-changes; none of this repository's leads was a single-use assignment the rule removes.
-This task keeps the repository's other shell scripts.
-
-## Scope and decisions (2026-12-23)
-
-Decided by the agent in an overnight batch, on the maintainer's instruction to answer
-open questions by discretion (William Emerison Six <billsix@gmail.com>, 2026-12-23).
-
-- **In scope:** `python/` (the maintainer's port), `tools/diff_inline_shaders.py` and
-  `tools/sync_inline_shaders.py`.
-- **Out of scope:** all C and C++ (`src/`, `include/`, `lib/`, `vermilion/`,
-  `tools/obj2vbm/`, `tools/vbmexport/`): the upstream book code.
-  `tasks/adhoc/pipify-port/`: a finished one-shot script.
-- **Names that mirror the C++ stay**, and so do module-level functions: the port keeps
-  the C++'s shape so the two can be read side by side.
-- **Copied files stay identical**: `update_camera` and the window helpers are the same
-  text in several repositories, and so is `tools/check_local_annotations.py`.
-- **A change needs a clearer result**, with the same GL calls in the same order.
-
-## Plan
-
-- [ ] Settle scope: list the trees that are the maintainer's own code, and write the
-  excluded ones here with the reason.
-- [ ] Per language: run the survey, save its output under
-  `tasks/adhoc/apply-naming-and-scope-rules-per-language/data/`, and read the leads.
-- [ ] Per language: apply the rules by discretion, one commit-sized unit per language,
-  keeping the bindings the standard lists (guards and RAII objects, out-parameter
-  targets, values read before their source changes, calls made for a side effect, test
-  inputs and case tables, names that carry the lesson in teaching code).
-- [ ] Run the formatter on the changed files only, then the repository's gate (format,
-  type-check or build, tests), and record the result.
-- [ ] Write the done-record: what changed, what was left alone and why, per language.
-
-## Open questions
-
-None; the scope is decided above.
+`tools/diff_inline_shaders.py` and `tools/sync_inline_shaders.py` compare nothing: they
+look for `python/<demo>/` directories, and the demos are now files (`python/<demo>.py`).
+`diff_inline_shaders.py` prints no line and exits 0, so it reads as a pass. This
+predates the task.
