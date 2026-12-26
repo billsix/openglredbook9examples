@@ -37,8 +37,8 @@ mismatch is caught.
 Two footguns: `glGen*(1)` returns an `int` but `glGen*(n>1)` returns an array — annotate
 only the `(1)` form; and treat any other `Any` as "I didn't check" — leave the name bare
 instead. **Typing found real bugs by counting:** count the `glUniform*` calls per
-program against the C++'s `glGetUniformLocation`s (08-lightmodels fetched colour
-uniforms the C++ never sets — same program state, but the count is the check).
+program against the C++'s `glGetUniformLocation`s (08-lightmodels fetched color uniforms
+the C++ never sets — same program state, but the count is the check).
 
 ## 3. Every adjustable parameter is an imgui widget; keys are accelerators at most
 
@@ -101,7 +101,7 @@ two forms:
   repo.
 
 Never hand-reduce, "simplify", restyle or re-derive a shader; if the port needs
-different behaviour, that is a Python-side change (uniforms, texture formats/units, GL
+different behavior, that is a Python-side change (uniforms, texture formats/units, GL
 state, camera). Decided by the maintainer (William Emerison Six <billsix@gmail.com>,
 2026-10-13) after a hand-written PBR shader hid two Python-side bugs behind shading
 differences (learned porting the SuperBible trees in modelviewprojection).

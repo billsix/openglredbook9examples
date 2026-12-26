@@ -148,7 +148,7 @@ class DoubleWrite(application.Application):
         # The extension is `enable`d and `#ifdef`-guarded rather than
         # `require`d: on a driver without it (llvmpipe, the headless
         # sweep's renderer) the shader must still compile, degrading to
-        # exactly the upstream's unordered behaviour. Found 2026-09-09
+        # exactly the upstream's unordered behavior. Found 2026-09-09
         # when this demo was the only redbook9 CRASH in the headless
         # sweep -- see tasks/reference/ports/headless-verification.md.
         with open(

@@ -70,7 +70,7 @@ restore uses `glViewport`, which rewrites every viewport in the array: a demo us
 `vec3`/`vec4`, `translate`/`scale`/`rotate`, `perspective`/`frustum`/`ortho`/`lookat`,
 and `upload(loc, mat)` which passes `transpose=GL_TRUE` to convert row-major numpy to
 GLSL's column-major layout. Degrees for `rotate`, right-handed projections, matching
-`vmath.h`. One quirk worth knowing: `lookat` does **not** normalise `s`/`u` (matching
+`vmath.h`. One quirk worth knowing: `lookat` does **not** normalize `s`/`u` (matching
 `vmath::lookat`, which scales eye x/y by `sin∠(f, up)` — only 04-shadowmap depends on
 it), and **`perspective_mat_h`** reproduces Angel's `include/mat.h` `Perspective` (which
 leaves `c[3][3] = 1`, clip `w = 1 − z`) for the two demos that include it, 09-simpletess

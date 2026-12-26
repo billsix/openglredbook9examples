@@ -63,7 +63,7 @@ no per-demo reader could see from the source of one demo.
     default REPEAT (it rotates texture coordinates out of `[0,1]³`), 06-cubemap and
     03-pointsprites were filtered differently. Fix: the uploaders set no sampler state;
     each demo sets exactly what its C++ sets (`mesa-and-pyopengl-traps.md` §14).
-05. **`vmath.lookat` normalised `s` and `u`; `vmath::lookat` does not**, so the C++ view
+05. **`vmath.lookat` normalized `s` and `u`; `vmath::lookat` does not**, so the C++ view
     matrix scales eye x/y by `sin∠(f, up)`. Only caller 04-shadowmap: the C++ light
     frustum covers a 1.1–1.7× wider footprint over the orbit. Fix: mirror the C++
     (comment names the quirk).
@@ -110,9 +110,9 @@ no per-demo reader could see from the source of one demo.
   200/100/100, TBOs, `glUniformMatrix4fv(loc, 4, …)` via `upload_array`, per-instance
   `mat4` columns; the C++'s `Finalize` deletes never-created handles (03-instancing) and
   has a dead `lookat` (03-instancing2). Title nit: "Instancing 2 Example".
-- **03-pointsprites MINOR DRIFT, in the port's favour.** The C++ `lib/targa.cpp`
+- **03-pointsprites MINOR DRIFT, in the port's favor.** The C++ `lib/targa.cpp`
   `swapUint32` assigns byte 1 to all four bytes, so every 32-bpp TGA renders as
-  (G,G,G,G): the C++ sprite is grey, the port's (PIL) is coloured. **Deliberate
+  (G,G,G,G): the C++ sprite is gray, the port's (PIL) is colored. **Deliberate
   deviation.** `_xorshift_floats` reproduces the C++ RNG so the four points match. The
   C++ binary aborts (rc 134) under Mesa in the headless A/B run.
 - **03-primitiverestart FAITHFUL.** The compile-time `USE_PRIMITIVE_RESTART` is a
@@ -122,16 +122,16 @@ no per-demo reader could see from the source of one demo.
 - **04-gouraud / 04-gouraud-float MINOR DRIFT.** Window; shaders inlined where the C++
   loads `gouraud/*`; M key only. Vertex strides differ (20 vs 12, 28 vs 20) but are
   self-consistent.
-- **04-shadowmap MINOR DRIFT (medium).** `lookat` normalisation (root cause 5). Two C++
+- **04-shadowmap MINOR DRIFT (medium).** `lookat` normalization (root cause 5). Two C++
   bugs the port corrects, kept: `GL_DEPTH_STENCIL_ATTACHMENT` on a depth-only texture
-  (FBO incomplete on Mesa — the C++ draws almost nothing headless, 3 colours) and
+  (FBO incomplete on Mesa — the C++ draws almost nothing headless, 3 colors) and
   `Resize` without `glViewport`.
 - **06-cubemap FAITHFUL.** DDS path verified (A8R8G8B8, 11 mips, face order = GL order);
   sampler state differed (root cause 4).
 - **06-load-texture MINOR DRIFT.** Vertical flip (root cause 3); window.
 - **06-mipfilters / 06-mipmap MINOR DRIFT.** Window only. The C++ draws two 8-index
   strips from a 4-index buffer (out of bounds) and 06-mipmap's `Reshape` is not an
-  override, so its `aspect` is uninitialised — the port draws the intended picture
+  override, so its `aspect` is uninitialized — the port draws the intended picture
   (deliberate). Texel nit: 1/255 in G/B/A where the C++ overflows.
 - **06-multitexture MINOR DRIFT.** Row flip ×2 (root cause 3); C++ `GL_RGB8` + file mips
   vs the port's `GL_RGBA8` + regenerated mips (now the file's); tex2 filter (root cause
@@ -140,7 +140,7 @@ no per-demo reader could see from the source of one demo.
   1.78:1).
 - **06-volumetexturing FUNCTIONAL GAP.** CLAMP vs REPEAT wrap (root cause 4).
 - **08-lightmodels MINOR DRIFT.** Hard-coded 1.333 aspect on a 16:9 window (root cause
-  2). The C++ fetches three colour uniforms it never sets; the port fetches two — same
+  2). The C++ fetches three color uniforms it never sets; the port fetches two — same
   program state. Shader: the port had renamed a VS local (`position` → `pos`); now
   verbatim.
 - **09-simpletess MINOR DRIFT.** `mat.h` perspective (root cause 6); M key only.
@@ -184,9 +184,9 @@ Core-profile 4.3 forward-compatible context (the C++ requests nothing and gets M
 `#version 420/430 core`); shader files decoded `errors="replace"`; ESC closes the window
 (the C++ base `OnKey` is empty); stricter shader error handling (`ShaderError` vs the
 C++'s silent 0/black); the Mesa barriers, `glClearTexImage` and interlock of
-`mesa-and-pyopengl-traps.md` §4–6; the colour TGA of 03-pointsprites; the whole teapot
-of 09-teapot; 06-mipmap's initialised aspect; 04-shadowmap's `GL_DEPTH_ATTACHMENT`;
-12-raytracer's init shader; `vbm` honouring `index_type` and offsetting old-format
+`mesa-and-pyopengl-traps.md` §4–6; the color TGA of 03-pointsprites; the whole teapot of
+09-teapot; 06-mipmap's initialized aspect; 04-shadowmap's `GL_DEPTH_ATTACHMENT`;
+12-raytracer's init shader; `vbm` honoring `index_type` and offsetting old-format
 attributes correctly where the C++ aliases them; numpy RNG seeds (03-xfb, 10-fur,
 12-particlesimulator).
 
@@ -198,7 +198,7 @@ attributes correctly where the C++ aliases them; numpy RNG seeds (03-xfb, 10-fur
 | Root cause 2, window | `application.run` opens at `initial_width/height` (800×600) |
 | Root cause 3, row flip | 06-load-texture, 06-multitexture → `dds.upload_2d` |
 | Root cause 4, sampler state | `dds.upload_2d/3d/cubemap` and `load_texture_2d` set none; 06-load-texture and 06-multitexture tex1 set `LINEAR_MIPMAP_LINEAR` as the C++ |
-| Root cause 5, `lookat` | no normalisation of `s`/`u` |
+| Root cause 5, `lookat` | no normalization of `s`/`u` |
 | Root cause 6, `mat.h` | `vmath.perspective_mat_h` in 09-simpletess, 09-teapot |
 | Root cause 7, viewports | 10-viewport-array re-issues the four viewports per frame |
 | Root cause 8, VBM header | `size`-bounded, zero-filled unpack |

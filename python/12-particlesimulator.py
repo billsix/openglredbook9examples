@@ -157,7 +157,7 @@ class ComputeParticleSimulator(application.Application):
         )
         # random_vector(-10, 10): a unit direction scaled by a signed
         # magnitude uniform in [-10, 10] -- a radially uniform ball, dense
-        # at the centre, not a cube. (numpy's generator replaces the C++
+        # at the center, not a cube. (numpy's generator replaces the C++
         # xorshift; the distribution is the same, the sequence is not.)
         positions[:, :3] = _random_vectors(
             rng=rng, n=self.particle_count, minmag=-10.0, maxmag=10.0
