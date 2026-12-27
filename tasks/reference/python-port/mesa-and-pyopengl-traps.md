@@ -97,7 +97,7 @@ shaders that already use `imageAtomic*`** — atomics serialize on their own (wh
 and 11-overdrawcount are left alone). **Make it `: enable` + `#ifdef`, not `: require`**
 — radeonsi supports the extension but **llvmpipe does not**, so a `require` turns the
 shader into a compile error there; guarded, it degrades to the upstream's unordered
-behaviour. 11-doublewrite is the one demo that needs it (its interlock-guarded inline
+behavior. 11-doublewrite is the one demo that needs it (its interlock-guarded inline
 fragment shader is a recorded port edit, `c-to-python-rules.md` §7).
 
 ## 6. Clear a texture with `glClearTexImage`, not a zero PBO + `glTexSubImage`

@@ -56,8 +56,8 @@ addition.
 | 01-keypress, 01-triangles, 04-gouraud, 04-gouraud-float, 06-statictexture, 06-texturewrapping, 08-lightmodels | 4:3 proportions as the C++ (window size) |
 | 11-doublewrite | the two copies overlap and clip at the window edges as in the C++ (±200 px at 800×600) |
 | 12-raytracer | tiled gradient (render shaders verbatim again); the ramp itself is the recorded port edit |
-| 12-particlesimulator | the initial cloud is a dense-centred ball; 8.4 M particles as the C++ |
-| 03-pointsprites | coloured sprite in the port, grey in the C++ (C++ TGA bug, deliberate) |
+| 12-particlesimulator | the initial cloud is a dense-centered ball; 8.4 M particles as the C++ |
+| 03-pointsprites | colored sprite in the port, gray in the C++ (C++ TGA bug, deliberate) |
 | the 13 FAITHFUL demos | unchanged picture apart from the window size |
 
 ## Notes

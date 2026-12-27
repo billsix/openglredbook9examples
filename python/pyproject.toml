@@ -30,7 +30,7 @@ line-length = 80
 
 [tool.ruff.lint]
 # ruff's default set (E4/E7/E9, F) plus T201 (print). Explicit `select`, not
-# `extend-select` (the latter with no base select pulls in the whole catalogue
+# `extend-select` (the latter with no base select pulls in the whole catalog
 # in ruff 0.16). Demos keep `# noqa: F401` for the `import glfw` ordering guard;
 # printed output is T201.
 select = ["E4", "E7", "E9", "F", "T201"]

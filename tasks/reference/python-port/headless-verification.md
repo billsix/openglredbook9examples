@@ -12,8 +12,8 @@ it).
 | -- | -- | -- |
 | **IMPORT** — the module fails to import, or its asset paths don't resolve | yes | `make check` exit code + traceback |
 | **CRASH** — the demo raises before or during its first frames | yes | non-124 exit code + stderr tail |
-| **BLANK** — a window opens and nothing is drawn | yes | ≤3 distinct colours in a back-buffer capture |
-| **RENDERED** — a plausible picture | yes, that it *exists* | >3 colours |
+| **BLANK** — a window opens and nothing is drawn | yes | ≤3 distinct colors in a back-buffer capture |
+| **RENDERED** — a plausible picture | yes, that it *exists* | >3 colors |
 | *Correct* — matches the C++ original | **no** | needs the C++ frame side by side (§4) or a human |
 
 `RENDERED` means *worth a human look*, not *right*. A no-display run shortens the
@@ -53,9 +53,9 @@ For a headless run:
 ## 3. When X captures are black: photograph the back buffer
 
 On recent Mesa a GL window's pixels may not reach Xvfb at all (`import -window root` is
-one colour even inside the container). The demo can still be photographed from inside
-the process, just before a swap, which is also stronger evidence (no window manager in
-the way): wrap `glfw.swap_buffers`, and on the chosen frame read the back buffer with
+one color even inside the container). The demo can still be photographed from inside the
+process, just before a swap, which is also stronger evidence (no window manager in the
+way): wrap `glfw.swap_buffers`, and on the chosen frame read the back buffer with
 `glReadPixels`.
 
 - **Read the LAST of N frames, not the first.** imgui hides a new window for its
@@ -69,7 +69,7 @@ here with no patches (it uses gl3w and the system glfw3): `make build-c` configu
 builds the examples into `/opt/rb9-build/bin`, and they load media by the cwd-relative
 `"media/..."` path, so run each from `bin/`. Capture the C++ the same way (an
 `LD_PRELOAD` shim interposing `glfwSwapBuffers` reads the viewport into a PPM), keep the
-frame count small, and compare colour counts and sizes. The captures are triage —
+frame count small, and compare color counts and sizes. The captures are triage —
 animation phase differs between two captures, so a difference is a lead, not a verdict.
 The cheapest correctness probe is to **flip one suspected thing in a scratch copy and
 watch the picture change** (how the texture-row-order and sampler-state findings in

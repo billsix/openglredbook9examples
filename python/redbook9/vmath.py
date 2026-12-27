@@ -212,7 +212,7 @@ def lookat(
     f: np.ndarray = center - eye
     f /= np.linalg.norm(f)
     upn: np.ndarray = up / np.linalg.norm(up)
-    # ``vmath::lookat`` does NOT normalise ``s`` (nor ``u``): when the view
+    # ``vmath::lookat`` does NOT normalize ``s`` (nor ``u``): when the view
     # direction is not perpendicular to ``up``, the C++ matrix scales eye x/y
     # by ``sin(angle(f, up))``. That is the picture the demos draw
     # (04-shadowmap's lit footprint on the ground depends on it), so the
